@@ -10,7 +10,7 @@
 var REPO='kupdasha/profijoke',FILE='block.html',KEY='pj-block-v1',host=document.getElementById('pj-host'),done=false,saved=null;
 if(!host)return;
 try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-function good(h){return !!h&&h.indexOf('id="pj"')>0&&h.indexOf('</script>')>0}
+function good(h){return !!h&&h.indexOf('id="pj"')>0&&h.indexOf('<\/script>')>0}
 function mount(html){if(done)return;done=true;
   var d=document.createElement('div');d.innerHTML=html;var sc=[].slice.call(d.querySelectorAll('script'));
   sc.forEach(function(s){s.parentNode.removeChild(s)});
