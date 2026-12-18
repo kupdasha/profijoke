@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Собирает block.html из index.html: все между метками pj:start и pj:end, без макета формы.
+block.html подтягивает загрузчик на Тильде (tilda-loader.txt). Запуск: python3 build.py"""
+import os
+ROOT=os.path.dirname(os.path.abspath(__file__))
+s=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
+a=s.index('<!-- pj:start');a=s.index('-->',a)+3;b=s.index('<!-- pj:end')
+blk=s[a:b].strip()
+i=blk.index('<!-- preview:form');j=blk.index('<!-- /preview:form -->')+len('<!-- /preview:form -->')
+blk=blk[:i].rstrip()+'\n'+blk[j:].lstrip('\n')
+assert 'onsubmit' not in blk,'в блоке остался макет формы'
+assert blk.count('<script>')==1 and 'id="pj"' in blk
+open(os.path.join(ROOT,'block.html'),'w',encoding='utf-8').write(blk+'\n')
+print('block.html:',len(blk.encode('utf-8')),'байт')

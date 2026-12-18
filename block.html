@@ -1,0 +1,441 @@
+<style>
+#pj{--lime:#dfff4f;--pink:#f17dd6;--bg:#f4f4f4;--ink:#141414;--line:#e6e6e6;--r:28px;--gut:clamp(18px,4vw,64px);
+  --fd:'UnboundedLocal','Unbounded','Onest',system-ui,sans-serif;--ft:'ManropeLocal','Manrope','Onest',system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);font-family:var(--ft);font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased;text-align:left;overflow-x:clip}
+#pj *,#pj *:before,#pj *:after{box-sizing:border-box}
+#pj button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+#pj h1,#pj h2,#pj h3,#pj p{margin:0}
+#pj h1,#pj h2,#pj h3{font-family:var(--fd);font-weight:900;letter-spacing:-.03em;line-height:.98;color:var(--ink)}
+#pj a{color:inherit}
+#pj section{position:relative;padding:clamp(40px,5.5vw,84px) var(--gut);scroll-margin-top:84px}
+#pj h2{font-size:clamp(30px,4.6vw,68px);margin-bottom:clamp(22px,2.8vw,40px);text-wrap:balance}
+#pj .btn{display:inline-block;border-radius:99px;padding:14px 26px;font-family:var(--ft);font-weight:600;font-size:18px;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;background:var(--ink);color:#fff;transition:transform .2s}
+#pj .btn:hover{transform:scale(1.04)}
+#pj .pan{background:#fff;border-radius:var(--r)}
+#pj p{text-wrap:pretty}
+#pj .x{background:var(--ink);color:var(--ink);border-radius:2px;padding:0 .2em;transition:background .3s,color .3s;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#pj .x.open,#pj .x:hover{background:var(--lime)}
+#pj .hl{background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 96%/0 .42em;transition:background-size .8s cubic-bezier(.3,.8,.2,1);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#pj .hl.on{background-size:100% .42em}
+#pj .chip{display:inline-flex;align-items:center;border-radius:99px;padding:8px 16px 10px;font-size:16px;font-weight:600;line-height:1;white-space:nowrap;background:var(--pink);color:var(--ink)}
+#pj .chip.g{background:#ededed;font-weight:500}
+#pj .pop{transform:scale(0);transition:transform .45s cubic-bezier(.2,1.5,.4,1) .6s}
+#pj .go .pop{transform:scale(1)}
+#pj .hd{--hf:clamp(30px,4.6vw,68px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:clamp(22px,2.8vw,40px)}
+#pj .hd h2{margin:0}
+#pj .hd .chip{height:max(30px,calc(var(--hf)*.6));padding:0 max(14px,calc(var(--hf)*.3)) .08em;font-size:max(16px,calc(var(--hf)*.29));margin-top:calc(var(--hf)*.19)}
+
+/* шапка: три капли, слитые фильтром */
+#pj .nav{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:40;filter:drop-shadow(0 8px 18px rgba(0,0,0,.14))}
+#pj .nav .goo,#pj .nav .fg{display:flex;align-items:center;gap:7px}
+#pj .nav .goo{position:absolute;inset:0;filter:url(#pj-goo);pointer-events:none}
+#pj .nav .goo>*{background:var(--ink);color:transparent!important}
+#pj .nav .goo>* *{visibility:hidden}
+#pj .nav .fg{position:relative}
+#pj .nav .goo>*,#pj .nav .fg>*{color:#fff;height:60px;border-radius:30px;display:flex;align-items:center;padding:7px}
+#pj .nav .me{gap:10px;padding:0 20px 0 12px;font-family:var(--fd);font-weight:800;font-size:16px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+#pj .nav .in{display:flex;align-items:center;height:100%;border:1px solid rgba(255,255,255,.2);border-radius:23px;padding:0 6px}
+#pj .nav .in a{color:#d9d9d9;text-decoration:none;font-size:16px;line-height:1;padding:6px 16px;transition:color .2s}
+#pj .nav .in a+a{border-left:1px solid rgba(255,255,255,.2)}
+#pj .nav .in a:hover{color:#fff}
+#pj .nav .cta{text-decoration:none}
+#pj .nav .cta span{display:flex;align-items:center;height:100%;padding:0 24px;border-radius:23px;background:var(--lime);color:var(--ink);font-weight:600;font-size:16px;white-space:nowrap;transition:background .2s}
+#pj .nav .cta:hover span{background:#fff}
+#pj .eyes{display:flex;gap:2px}
+#pj .eye{display:block;width:20px;height:20px;border-radius:50%;background:#fff;position:relative}
+#pj .eye b{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ink);transform:translate(var(--px,0),var(--py,0))}
+
+/* первый экран: записка на листе */
+#pj .hero{display:grid;place-items:center;min-height:min(100vh,900px);padding:110px var(--gut) 50px}
+#pj .doc{position:relative;width:min(880px,88%);background:#fff;padding:clamp(24px,4vw,56px);--cw:clamp(31px,2.7vw,40px);padding-top:calc(var(--cw)*1.75 + 14px);transform:rotate(-1.2deg);box-shadow:0 1px 0 #d2d2d2,0 22px 44px -26px rgba(0,0,0,.35)}
+#pj .doc .meta{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:10px 16px;max-width:500px;font-size:16px;line-height:1.3;color:#777;margin-bottom:30px}
+#pj .doc .meta b{grid-column:1/-1;font-family:var(--fd);font-weight:500;letter-spacing:-.01em;color:var(--ink);margin-bottom:4px}
+#pj .doc .meta i{font-style:normal;font-weight:500;color:#1b2fd0;border-bottom:1px solid #bdbdbd;padding:0 4px 4px}
+#pj .doc h1{font-size:clamp(28px,4.6vw,64px);margin-bottom:22px}
+#pj .doc h1 i{font-style:normal;background:linear-gradient(transparent 12%,var(--lime) 12%,var(--lime) 88%,transparent 88%);padding:0 .12em;margin:0 -.12em}
+#pj .doc>p{font-size:clamp(18px,1.6vw,22px);max-width:34em}
+#pj .clip{position:absolute;left:calc(var(--cw)*1.15);top:calc(var(--cw)*-.87);width:var(--cw);height:calc(var(--cw)*2.58);fill:none;stroke:url(#pj-met);stroke-width:2.7;stroke-linecap:round;transform:rotate(-5deg);filter:drop-shadow(1px 2px 1px rgba(0,0,0,.22))}
+
+/* заходы: вкладки, слитые с панелью */
+#pj .tabs{position:relative;display:flex;background:#e7e7e7;border-radius:22px 22px 0 0;scrollbar-width:none}
+#pj .tabs::-webkit-scrollbar{display:none}
+#pj .tabs button{position:relative;flex:1 1 auto;min-width:0;text-align:center;padding:18px clamp(6px,1vw,20px) 20px;font-size:clamp(16px,1.3vw,18px);font-weight:500;line-height:1;color:#666;border-radius:22px 22px 0 0;white-space:nowrap;transition:color .2s}
+#pj .tabs button:hover{color:var(--ink)}
+#pj .tabs button.on{background:#fff;color:var(--ink);font-weight:700}
+#pj .tabs button.on:before,#pj .tabs button.on:after{content:"";position:absolute;bottom:0;width:22px;height:22px;pointer-events:none}
+#pj .tabs button.on:before{left:-22px;background:radial-gradient(circle at 0 0,transparent 21.5px,#fff 22px)}
+#pj .tabs button.on:after{right:-22px;background:radial-gradient(circle at 100% 0,transparent 21.5px,#fff 22px)}
+#pj .tabs button:first-child.on:before,#pj .tabs button:last-child.on:after{display:none}
+#pj .tabs button i{position:absolute;left:22%;right:22%;bottom:8px;height:3px;border-radius:2px;background:var(--ink);transform:scaleX(0);transition:transform .3s}
+#pj .tabs button.on i{transform:scaleX(1)}
+#pj .case{border-radius:0 0 var(--r) var(--r);padding:clamp(24px,3.4vw,52px);display:grid;grid-template-columns:4fr 8fr;gap:clamp(20px,4vw,70px);align-items:start;min-height:15em}
+#pj .case h3{font-size:var(--h3,clamp(22px,2.3vw,34px));white-space:nowrap;min-width:0}
+#pj .case p{font-size:clamp(20px,2vw,30px);font-weight:500;line-height:1.45}
+#pj .case>*{animation:pj-in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pj-in{from{opacity:0;transform:translateY(10px)}}
+
+/* этапы */
+#pj .app .pan,#pj .est .pan,#pj .fq .pan{padding:clamp(6px,1vw,14px) clamp(20px,3vw,44px)}
+#pj .row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) 150px;gap:clamp(12px,2vw,32px);align-items:center;padding:clamp(18px,1.9vw,26px) 0}
+#pj .row+.row{border-top:1px solid var(--line)}
+#pj .row b{font-family:var(--fd);font-weight:800;letter-spacing:-.03em;font-size:clamp(19px,1.7vw,26px);line-height:1.08;overflow-wrap:break-word}
+#pj .row p{font-size:18px;color:#444}
+#pj .row .chip{justify-self:start}
+#pj .row svg.sg{width:100%;height:58px;overflow:visible}
+#pj .row .sg path{fill:none;stroke:#1b2fd0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.5,0,.3,1)}
+#pj .row.in .sg path{stroke-dashoffset:0}
+#pj .row .sg path:nth-child(2){transition-duration:.5s;transition-delay:.9s}
+#pj .row .sg path:nth-child(n+3){transition-duration:.3s;transition-delay:1.3s}
+
+/* стоимость */
+#pj .er{display:grid;grid-template-columns:clamp(200px,21vw,310px) minmax(0,1fr) clamp(220px,23vw,350px) auto;gap:clamp(14px,2.4vw,40px);align-items:center;padding:clamp(22px,2.4vw,34px) 0}
+#pj .er+.er{border-top:1px solid var(--line)}
+#pj .er h3{font-size:clamp(22px,2.1vw,30px)}
+#pj .er p{color:#444}
+#pj .er .sum{justify-self:end;font-family:var(--fd);font-weight:900;letter-spacing:-.04em;font-size:clamp(24px,2.8vw,42px);line-height:1;white-space:nowrap;border-radius:10px;padding:.14em .18em;background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 50%/0 100%;transition:background-size .45s cubic-bezier(.3,.8,.2,1)}
+#pj .er:hover .sum{background-size:100% 100%}
+#pj .note{margin-top:20px;max-width:38em;color:#666}
+
+/* пример: видео и фото */
+#pj .ex .sub{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:clamp(22px,2.8vw,40px)}
+#pj .ex .sub p{max-width:26em;font-size:20px;margin-right:auto}
+#pj .ex .sub p a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#pj .vg{display:grid;grid-template-columns:7fr 4fr;gap:clamp(14px,1.6vw,24px);align-items:start}
+#pj .vid{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--ink)}
+#pj .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#pj .vl{padding:clamp(6px,.8vw,12px) clamp(16px,1.6vw,24px)}
+#pj .vl button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 0;font-size:18px;font-weight:500;line-height:1.25;color:#555;transition:color .2s}
+#pj .vl button+button{border-top:1px solid var(--line)}
+#pj .vl button:hover,#pj .vl button.on{color:var(--ink)}
+#pj .vl button.on{font-weight:700}
+#pj .vl .pl{flex:none;width:40px;height:40px;border-radius:50%;background:#f0f0f0;display:grid;place-items:center;transition:background .2s,color .2s}
+#pj .vl .pl svg{width:14px;height:14px;margin-left:2px}
+#pj .vl button.on .pl{background:var(--ink);color:#fff}
+#pj .ph{display:flex;gap:clamp(10px,1.2vw,18px);margin:clamp(14px,1.6vw,24px) calc(-1*var(--gut)) 0;padding:0 var(--gut);overflow-x:auto;scrollbar-width:none;cursor:grab}
+#pj .ph::-webkit-scrollbar{display:none}
+#pj .ph img{flex:none;width:auto;height:clamp(200px,24vw,340px);border-radius:20px;background:#e2e2e2;user-select:none;-webkit-user-drag:none}
+
+/* заявка: слева слова, справа лист с родной формой Тильды */
+/* блок формы Тильды под нашим не показывается: форму из него переносит скрипт */
+#allrecords .t-rec[data-record-type="678"]{height:0!important;min-height:0!important;padding:0!important;overflow:hidden!important}
+#pj .rq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,100px);align-items:center}
+#pj .rq h2{margin-bottom:20px}
+#pj .rq>div>p{font-size:clamp(20px,1.8vw,26px);max-width:20em}
+#pj .doc.f{transform:rotate(1deg);width:100%;min-height:200px}
+#pj .doc.f .t-form{margin:0;padding:0;max-width:none}
+#pj .doc.f .t-form__inputsbox{display:flex;flex-direction:column;margin:0;padding:0;max-width:none}
+#pj .doc.f .t-input-group{display:grid;grid-template-columns:110px 1fr;align-items:baseline;gap:0 14px;margin:0 0 14px;padding:0;width:100%}
+#pj .doc.f .t-input-group_nm{order:1}#pj .doc.f .t-input-group_em{order:2}#pj .doc.f .t-input-group_ph{order:3}#pj .doc.f .t-input-group_ta{order:4}
+#pj .doc.f .t-input-group_cb{order:5}#pj .doc.f .t-form__errorbox-middle{order:6}#pj .doc.f .t-form__submit{order:7}
+#pj .doc.f .t-input-title{font-family:var(--ft)!important;font-size:18px!important;font-weight:400!important;line-height:1.45;color:#555!important;padding:0;margin:0;text-transform:lowercase}
+#pj .doc.f .t-input-block{border-radius:0!important;min-width:0}
+#pj .doc.f .t-input{font-family:var(--ft)!important;font-size:20px!important;font-weight:400!important;line-height:1.45!important;color:var(--ink)!important;height:auto!important;border:0!important;border-bottom:2px solid var(--ink)!important;border-radius:0!important;background:none!important;padding:6px 0!important;width:100%;outline:0;resize:none;box-shadow:none!important;transition:border-color .2s}
+#pj .doc.f textarea.t-input{height:7.6em!important}
+#pj .doc.f .t-input-phonemask__wrap{display:flex;align-items:center;gap:8px}
+#pj .doc.f .t-input-phonemask__wrap .t-input,#pj .doc.f .t-input-phonemask{border:0!important;padding:0!important;height:auto!important;background:none!important;font-family:var(--ft)!important;font-size:20px!important;color:var(--ink)!important}
+#pj .doc.f .t-input-phonemask__select{font-family:var(--ft);font-size:20px;color:var(--ink);padding:0;margin:0}
+#pj .doc.f .t-input:focus{border-bottom-color:#b9d400!important}
+#pj .doc.f .t-input::placeholder{color:#a3a3a3;opacity:1}
+#pj .doc.f .t-input-error{grid-column:2;font-size:16px;line-height:1.3;color:#c81e4a;margin:4px 0 0}
+#pj .doc.f .t-input-group_ta{align-items:start}
+#pj .doc.f .t-input-group_ta .t-input-title{padding-top:6px}
+#pj .doc.f .t-input-group_cb{display:block;margin:6px 0 0 124px;width:auto}
+#pj .doc.f .t-checkbox__control{display:flex;align-items:flex-start;gap:12px;font-family:var(--ft)!important;font-size:18px!important;line-height:1.4;color:var(--ink)!important;cursor:pointer;padding:0;margin:0}
+#pj .doc.f .t-checkbox__control a{color:inherit!important;text-decoration:underline;text-underline-offset:3px}
+#pj .doc.f .t-checkbox{position:absolute;opacity:0;width:1px;height:1px}
+#pj .doc.f .t-checkbox__indicator{position:static;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink)!important;border-radius:8px;opacity:1;background:#fff center/16px no-repeat;transition:background-color .2s}
+#pj .doc.f .t-checkbox__indicator:after{display:none!important}
+#pj .doc.f .t-checkbox:checked~.t-checkbox__indicator{background-color:var(--lime);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23141414' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.6'/%3E%3C/svg%3E")}
+#pj .doc.f .t-checkbox:focus-visible~.t-checkbox__indicator{outline:2px solid #1b2fd0;outline-offset:2px}
+#pj .doc.f .t-form__submit{margin:18px 0 16px 124px;padding:0;text-align:left;width:auto;height:auto}
+#pj .doc.f .t-submit{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;height:auto;border:0!important;border-radius:99px!important;padding:14px 26px!important;font-family:var(--ft)!important;font-size:18px!important;font-weight:600!important;line-height:1!important;background:var(--ink)!important;color:#fff!important;cursor:pointer;box-shadow:none!important;transition:background .2s,transform .2s}
+#pj .doc.f .t-submit:hover{transform:scale(1.04)}
+#pj .doc.f.wait .t-submit{background:#c9c9c9!important;cursor:not-allowed;transform:none;pointer-events:none}
+#pj .doc.f .t-form__errorbox-wrapper{background:none!important;padding:0;margin:8px 0 0 124px}
+#pj .doc.f .t-form__errorbox-text{font-family:var(--ft);font-size:16px;line-height:1.35;color:#c81e4a!important;margin:0;padding:0;list-style:none}
+#pj .doc.f .t-form__errorbox-bottom{display:none}
+#pj .doc.f .t-form__successbox{font-family:var(--fd);font-weight:800;letter-spacing:-.02em;font-size:clamp(22px,2vw,30px);line-height:1.15;color:var(--ink);background:var(--lime);border-radius:16px;padding:24px;margin:0 0 10px;text-align:left}
+#pj .doc.f small{display:block;font-size:16px;line-height:1.4;color:#666;margin-left:124px}
+#pj .doc.f small a{text-decoration:underline;text-underline-offset:3px}
+#pj .doc.f .alt{font-size:18px}
+
+/* вопросы */
+#pj .qa+.qa{border-top:1px solid var(--line)}
+#pj .qa>button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:clamp(18px,2vw,28px) 0;font-size:clamp(20px,1.9vw,28px);font-weight:600;line-height:1.25}
+#pj .qa .pl{flex:none;width:44px;height:44px;border-radius:50%;background:#f0f0f0;display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+#pj .qa .pl svg{width:16px;height:16px}
+#pj .qa.on .pl{transform:rotate(45deg);background:var(--ink);color:#fff}
+#pj .qa .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+#pj .qa.on .an{grid-template-rows:1fr}
+#pj .qa .an p{overflow:hidden;font-size:20px;max-width:38em;color:#444}
+#pj .qa.on .an p{padding-bottom:26px}
+
+/* подвал */
+#pj .ft{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:30px var(--gut) 44px;font-size:18px}
+#pj .ft .lg{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:800;letter-spacing:-.02em;margin-right:auto}
+#pj .ft .eye{background:var(--ink)}#pj .ft .eye b{background:#fff}
+#pj .ft a{text-decoration:underline;text-underline-offset:3px}
+
+/* планшет */
+@media(max-width:1100px){
+  #pj .row{grid-template-columns:140px 1fr 110px;grid-template-areas:"w t s" ". d .";gap:6px 22px;align-items:start}
+  #pj .row .chip{grid-area:w}#pj .row b{grid-area:t;align-self:center}#pj .row p{grid-area:d}#pj .row svg.sg{grid-area:s}
+  #pj .er{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n s b" "d d d";gap:10px 22px}
+  #pj .er h3{grid-area:n}#pj .er p{grid-area:d;max-width:36em}#pj .er .sum{justify-self:end;grid-area:s}#pj .er .btn{grid-area:b}
+  #pj .vg{grid-template-columns:1fr}
+  #pj .vl{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  #pj .vl button+button{border-top:0}
+  #pj .vl button:nth-child(n+3){border-top:1px solid var(--line)}
+  #pj .rq{grid-template-columns:1fr;gap:30px}
+  #pj .ex .sub p{flex-basis:100%;max-width:none}
+  #pj .rq>div>p{max-width:none}
+  #pj .doc.f{max-width:720px}
+}
+@media(max-width:900px) and (min-width:701px){
+  #pj .nav .me{font-size:0;gap:0;padding:0 12px}
+}
+/* телефон */
+@media(max-width:700px){
+  #pj .nav{top:10px}
+  #pj .nav .mid{display:none}
+  #pj .nav .goo>*,#pj .nav .fg>*{height:54px;border-radius:27px;padding:6px}
+  #pj .nav .me{padding:0 16px 0 12px}
+  #pj .nav .cta span{padding:0 18px;border-radius:21px}
+  #pj .hero{padding:96px var(--gut) 36px;min-height:0}
+  #pj .doc{width:100%;transform:rotate(-.8deg)}
+  #pj .doc.f{transform:rotate(.6deg)}
+  #pj .clip{left:26px}
+  #pj .tabs{overflow-x:auto}
+  #pj .tabs button{flex:none;padding:18px 16px 20px}
+  #pj .case{grid-template-columns:1fr;gap:14px;min-height:0}
+  #pj .case p{font-size:20px}
+  #pj .row{grid-template-columns:minmax(0,1fr) 104px;grid-template-areas:"w s" "t t" "d d";gap:8px 12px}
+  #pj .row svg.sg{height:44px;align-self:center}
+  #pj .er{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "d d" "s b";gap:10px 16px}
+  #pj .er .sum{justify-self:end;justify-self:start;padding-left:0}
+  #pj .vl{grid-template-columns:1fr}
+  #pj .vl button:nth-child(n+2){border-top:1px solid var(--line)}
+  #pj .ex .sub p{font-size:18px}
+  #pj .ph img{height:220px}
+  #pj .doc.f .t-input-group{grid-template-columns:1fr;gap:2px}
+  #pj .doc.f .t-input-error{grid-column:1}
+  #pj .doc.f .t-input-group_cb,#pj .doc.f .t-form__submit,#pj .doc.f small,#pj .doc.f .t-form__errorbox-wrapper{margin-left:0}
+  #pj .qa .an p{font-size:18px}
+  #pj .qa>button{gap:14px;font-size:18px}
+  #pj .qa>button>span:first-child{min-width:0;overflow-wrap:anywhere}
+  #pj .ft .lg{flex-basis:100%}
+}
+@media(max-width:440px){
+  #pj .nav .me{font-size:0;gap:0;padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #pj *{animation:none!important;transition:none!important}
+  #pj .pop{transform:none}
+}
+</style>
+<div id="pj">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pj-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter><linearGradient id="pj-met" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#777"/><stop offset=".5" stop-color="#cfcfcf"/><stop offset="1" stop-color="#808080"/></linearGradient></svg>
+<nav class="nav">
+  <div class="goo" aria-hidden="true"></div>
+  <div class="fg">
+    <a class="me" href="#pj-top"><span class="eyes"><span class="eye"><b></b></span><span class="eye"><b></b></span></span>профдеформация</a>
+    <div class="mid"><div class="in"><a href="#pj-dos">заходы</a><a href="#pj-app">этапы</a><a href="#pj-est">стоимость</a></div></div>
+    <a class="cta" href="#pj-form"><span>заявка на смету</span></a>
+  </div>
+</nav>
+
+<section class="hero" id="pj-top">
+  <div class="doc">
+    <svg class="clip" viewBox="0 0 31 80" aria-hidden="true"><path d="M10.5 28V58a5.5 5.5 0 0 0 11 0V13.5a8.5 8.5 0 0 0-17 0V63a11.5 11.5 0 0 0 23 0V24"/></svg>
+    <div class="meta"><b>служебная записка</b><span>кому</span><i>всему коллективу</i><span>от кого</span><i>комики «Профдеформации»</i><span>тема</span><i>шутки в рабочее время</i></div>
+    <h1>стендап про <i>вашу</i> компанию</h1>
+    <p>Со сцены прозвучит то, что у вас говорят <span class="x">в курилке</span>. Только с таймингом, светом и <span class="x">без последствий для говорящего</span>. Вся компания боится <span class="x">одной женщины из бухгалтерии</span>. Ее мы трогать не будем. <span class="x">Наверное</span>.</p>
+  </div>
+</section>
+
+<section class="dos" id="pj-dos">
+  <h2>примеры заходов</h2>
+  <div class="tabs"></div>
+  <div class="pan case"></div>
+</section>
+
+<section class="app" id="pj-app">
+  <div class="hd"><h2>лист согласования</h2><span class="chip pop">четыре недели</span></div>
+  <div class="pan rows"></div>
+</section>
+
+<section class="est" id="pj-est">
+  <div class="hd"><h2>стоимость и форматы</h2><span class="chip pop">с налогами и площадкой</span></div>
+  <div class="pan ers"></div>
+  <p class="note"></p>
+</section>
+
+<section class="ex" id="pj-ex">
+  <h2>как прошел дизайн-стендап</h2>
+  <div class="sub"><p>фото и рилсы с прошлых мероприятий — в <a href="https://vk.ru/clips/dsgnstandup" target="_blank" rel="noopener">группе ВКонтакте</a></p><a class="btn" href="https://t.me/dsnstandup/45" target="_blank" rel="noopener">тг-канал</a><a class="btn" href="https://kupdasha.ru/dsnstand" target="_blank" rel="noopener">сайт</a></div>
+  <div class="vg"><div class="vid"></div><div class="pan vl"></div></div>
+  <div class="ph"></div>
+</section>
+
+<section class="rq" id="pj-form">
+  <div><h2>пришлем пять шуток про вашу отрасль</h2><p>напишите сферу и повод, ответим в течение двух рабочих дней</p></div>
+  <div class="doc f">
+    <svg class="clip" viewBox="0 0 31 80" aria-hidden="true"><path d="M10.5 28V58a5.5 5.5 0 0 0 11 0V13.5a8.5 8.5 0 0 0-17 0V63a11.5 11.5 0 0 0 23 0V24"/></svg>
+    <div class="meta"><b>заявка</b><span>кому</span><i>комикам «Профдеформации»</i><span>тема</span><i>расчет сметы</i></div>
+    <div class="slot">
+    </div>
+    <small>Как мы обращаемся с данными — в <a href="https://kupdasha.ru/politics" target="_blank" rel="noopener">Политике</a>. Рассылок не ведем.</small>
+  </div>
+</section>
+
+<section class="fq" id="pj-fq">
+  <h2>вопросы</h2>
+  <div class="pan qs"></div>
+</section>
+
+<footer class="ft">
+  <span class="lg"><span class="eyes"><span class="eye"><b></b></span><span class="eye"><b></b></span></span>профдеформация</span>
+  <a href="https://t.me/kupdasha" target="_blank" rel="noopener">tg: @kupdasha</a>
+  <a href="https://kupdasha.ru/data" target="_blank" rel="noopener">согласие</a>
+  <a href="https://kupdasha.ru/politics" target="_blank" rel="noopener">политика</a>
+</footer>
+</div>
+<script>
+(function(){
+var root=document.getElementById('pj');if(!root)return;
+function q(s,r){return (r||root).querySelector(s)}
+function qa(s,r){return [].slice.call((r||root).querySelectorAll(s))}
+function h(html){var d=document.createElement('div');d.innerHTML=html;return d.firstElementChild}
+function seen(el,cls,th){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){el.classList.add(cls);o.disconnect()}},{threshold:th||.3}).observe(el)}
+// сменяется само, пока раздел на экране и его не трогали
+function cycle(el,n,ms,show){var i=0,stop=false,vis=false;
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.25}).observe(el);
+  el.addEventListener('pointerdown',function(){stop=true});
+  show(0);setInterval(function(){if(vis&&!stop){i=(i+1)%n;show(i)}},ms);
+  return function(k){i=k;show(k)}}
+// типограф: предлоги и союзы не остаются в конце строки, последнее слово не висит одно
+var NB='\u00a0';
+function typo(el,head){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,last=null;
+  while(n=w.nextNode()){var s=n.nodeValue;if(!s.trim())continue;
+    s=s.replace(/ (—|–)/g,NB+'$1').replace(/([A-Za-zА-Яа-яЁё])-(?=[A-Za-zА-Яа-яЁё])/g,'$1-\u2060');
+    for(var k=0;k<2;k++)s=s.replace(/(^|[\s\u00a0(«„])([A-Za-zА-Яа-яЁё]{1,3}) (?=\S)/g,'$1$2'+NB);
+    if(n.nextSibling&&n.nextSibling.nodeType===1)s=s.replace(/(^|[\s\u00a0(«„])([A-Za-zА-Яа-яЁё]{1,3}) $/,'$1$2'+NB);
+    n.nodeValue=s;last=n}
+  if(last&&!head){var t=last.nodeValue,m=t.match(/^([\s\S]*\S) ([^ ]{1,18})$/);if(m&&m[1].split(' ').pop().length+m[2].length<=16)last.nodeValue=m[1]+NB+m[2]}}
+function typoAll(r){qa('h1,h2,h3,.row>b',r).forEach(function(e){typo(e,1)});qa('p,small,.t-checkbox__control span,.qa>button>span,.vl button>span:last-child',r).forEach(function(e){typo(e)})}
+
+var FULL=[
+{n:'юриспруденция',s:'юристы',t:'как я читаю оферту в лифте, почему договор нельзя понять с пятого раза, бесплатные консультации на дне рождения тещи, {срок исковой давности на обиды.}'},
+{n:'гинекология',s:'гинекологи',t:'Экстренная депиляция как знак уважения к медицине, кресло как единственная мебель без инструкции. «Доктор, вы меня не помните?» в очереди в Пятерочке. Разговоры с человеком, который смотрит в потолок. {Самое интимное в вашей жизни — мой обычный вторник.}'},
+{n:'кибербезопасность',s:'кибербез',t:'Директор, который прошел фишинг-тест хуже уборщицы. {Qwerty123 как корпоративный стандарт}, почему главная уязвимость сидит в опенспейсе. «У нас маленькая компания, кому мы нужны» и бумажная безопасность для проверяющего.'},
+{n:'фитнес и спорт',s:'фитнес',t:'{Абонемент как подписка на чувство вины.} Работа, где тебе платят за то, чтобы ты не верил ни одному слову, дневник питания как художественная литература, клиентка, влюбленная в тренера, тренер, влюбленный в чит-мил.'},
+{n:'программирование',s:'программисты',t:'Коммит в 03:47 с названием «fix», сеньорство как умение говорить «зависит от контекста». Резиновая уточка — как психолог за 200 рублей. {Почему назвать переменную сложнее, чем ребенка.} Мечты, у которых есть репозиторий'},
+{n:'рестораны',s:'рестораны',t:'Два голоса — для зала и для кухни. «Сейчас все будет». Почему официант в гостях — самый несчастный человек: {он видит ваши пустые бокалы.} Гость выбирает блюдо, которого нет со вторника. «Сейчас уточню у шефа» и что я на самом деле сказал шефу,'},
+{n:'видео-продакшен',s:'продакшен',t:'«Поправим на посте» — главная молитва площадки. Восемь часов съемки ради девяноста секунд. Монтажер, который знает вас лучше психотерапевта. {Закат — не красота, а упущенный свет.} Уверенный лидер, склеенный из сорока неуверенных дублей.'}];
+var STEPS=[
+{t:'коммерческое предложение',w:'несколько дней',d:'Спрашиваем, по какому поводу собираемся и сколько человек. Возвращаемся со сметой и пятью шутками про вашу отрасль. Не понравятся — расходимся, вы ничего не должны.'},
+{t:'стоп-лист и договор',w:'неделя 1',d:'Вы называете фамилии, которые не трогаем, и темы, после которых кто-то уволится. Дальше NDA и дата в графике.'},
+{t:'интервью',w:'неделя 2',d:'Час с пятью вашими — от стажера до директора. Обычно быстро выясняется, что вся компания боится одной женщины из бухгалтерии. Ее мы трогать не будем. Наверное.'},
+{t:'сценарий',w:'неделя 3',d:'Пишем сеты, присылаем полный текст, вносим ваши правки. Параллельно готовим дизайн и анонсы.'},
+{t:'прогон',w:'за 3 дня',d:'Показываем все целиком по зуму. Если не смешно — вы узнаете об этом за три дня до, а не из тишины в зале.'},
+{t:'шоу',w:'день события',d:'работаем вечер, а если заказывали съемку — через пять дней присылаем доказательства, что ваш финдиректор так смеялся.'}];
+var PRICES=[
+{p:'480 000 ₽',n:'свои',d:'Два профессиональных комика и двое из отрасли или вашей команды. Редактор помогает с материалом и проводит три-четыре репетиции. Ведущий-комик с разогревом.'},
+{p:'580 000 ₽',n:'полный состав',d:'Четыре комика и редактор с профессиональным материалом о ваших буднях. От вас — истории из жизни офиса.'},
+{p:'от 850 000 ₽',n:'с телевизора',d:'Звездный состав: ТНТ, Medium Quality. Гонорар каждого комика считается отдельно, все пишут материал специально под вашу компанию.'}];
+var PNOTE='Цены с налогами и арендой площадки. Вилка примерная — финальная зависит от размера зала и того, насколько у вас все сложно.';
+var VIDEOS=[
+{id:'kdjkMQxaPtidbx6XcR9J3E',t:'комик с ТНТ батла — Ваня Мармыш'},
+{id:'k6bbqNfXRGDem17T6QxXxy',t:'введение ведущего'},
+{id:'e7CTjZXbu3QexT1WHX3sRN',t:'дизайнер в Яндексе'},
+{id:'iEYs97wX9qGBdKEZAaSjVh',t:'архитектор против дизайнеров'},
+{id:'a5Gw86dih7zePbQaY1JaEd',t:'семейный дизайн'},
+{id:'mzG9EAAidvdJLTU67tqtmb',t:'арт-директор Додо пиццы'}];
+var PHOTOS=['tild3434-3931-4732-b964-613734613364/ergeg.jpg','tild6632-3833-4436-b164-326330323862/Slide_16_9_-_4.jpg','tild3663-6535-4433-b034-316136343831/tbE9yAcxobDstTIk8gIW.jpg','tild3965-3133-4563-b437-316361366132/KXKsBhuHLvn40RWkDDEO.jpg','tild6435-3461-4465-b762-363036646365/photo.jpg'].map(function(p){return 'https://static.tildacdn.com/'+p});
+var FAQ=[
+{q:'можно взять только сценарий, а выступать будут наши сотрудники?',a:'Можно, и это дешевле. Но предупреждаем сразу: текст на бумаге и текст со сцены — разные вещи. Если решитесь, добавляем два прогона с редактором, иначе получится читка.'},
+{q:'насколько заранее нужно бронировать?',a:'Минимум четыре недели, иначе не успеваем интервью. На декабрь ставьте в графике место в сентябре — в декабре свободных комиков в Москве не существует.'},
+{q:'Не можем рассказывать о процессах. Формат подойдет?',a:'Подойдет. NDA подписываем до интервью, а не после. Половина заказчиков — из отраслей, где нельзя вообще ничего: банки, медицина, оборонка. Смешное почти никогда не находится в коммерческой тайне. Оно находится в том, как вы согласовываете отпуск.'},
+{q:'где территориально?',a:'Москва. Выезд в другой город возможен, считается отдельно: билеты, гостиница, день на дорогу.'},
+{q:'почему это стоит как корпоратив целиком?',a:'Вы платите не за час на сцене, а за четыре недели работы редактора и авторов: интервью, написание с нуля, согласования, репетиции. Готовый час приглашенного артиста стоит дешевле — и он не про вас.'}];
+
+// фон шапки — копия ее же разметки, по ней фильтр и сливает капли
+q('.nav .goo').innerHTML=q('.nav .fg').innerHTML;
+// ссылки по странице: прокрутку ведем сами, чтобы ее не перехватила Тильда
+root.addEventListener('click',function(e){var a=e.target.closest('a[href^="#pj-"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+  e.preventDefault();e.stopPropagation();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})},true);
+// глаза следят за курсором
+addEventListener('pointermove',function(e){qa('.fg .eye,.ft .eye').forEach(function(ey){var r=ey.getBoundingClientRect(),dx=e.clientX-(r.left+10),dy=e.clientY-(r.top+10),d=Math.hypot(dx,dy)||1,m=Math.min(4.5,d/30),b=ey.firstChild;b.style.setProperty('--px',dx/d*m+'px');b.style.setProperty('--py',dy/d*m+'px')})});
+// первый экран
+(function(){var s=q('.hero');seen(s,'go');var xs=qa('.x',s),k=0;
+  setInterval(function(){xs.forEach(function(x){x.classList.remove('open')});xs[k++%xs.length].classList.add('open')},1800)})();
+// заходы
+(function(){
+  var tabs=q('.tabs'),cl=q('.case'),t,cur=0;
+  // названия профессий в одну строку и одного размера: шрифт подбирается по самому длинному
+  function fit(){var h3=q('h3',cl);if(!h3)return;cl.style.removeProperty('--h3');var keep=h3.textContent,w=h3.clientWidth,max=0;
+    FULL.forEach(function(j){h3.textContent=j.n;max=Math.max(max,h3.scrollWidth)});h3.textContent=keep;
+    if(max>w&&w>0)cl.style.setProperty('--h3',Math.max(16,Math.floor(parseFloat(getComputedStyle(h3).fontSize)*w/max*100)/100)+'px')}
+  FULL.forEach(function(j,k){var b=h('<button>'+j.s+'<i></i></button>');b.onclick=function(){set(k)};tabs.appendChild(b)});
+  var set=cycle(q('.dos'),FULL.length,6500,function(i){clearInterval(t);cur=i;
+    qa('button',tabs).forEach(function(b,k){b.classList.toggle('on',k===i)});
+    var on=tabs.children[i];if(tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:on.offsetLeft-(tabs.clientWidth-on.offsetWidth)/2,behavior:'smooth'});
+    cl.innerHTML='<h3>'+FULL[i].n+'</h3><p>'+FULL[i].t.replace(/\{/g,'<span class="hl">').replace(/\}/g,'</span>')+'</p>';
+    typoAll(cl);fit();
+    var xs=qa('.hl',cl),k=0;t=setInterval(function(){if(k<xs.length)xs[k++].classList.add('on')},900)});
+  addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+// согласование: подписи рисуются
+(function(){
+  // подписи: росчерк, подчеркивание, у договора расписался кот
+  var sig=[
+   ['M8 36C10 18 17 5 22 8c5 4-9 24-6 30 3 5 9-15 15-17 4-1 0 12 4 12s6-10 11-10c4 0 1 9 5 9 6 0 8-8 14-7 6 1 12 6 54-12','M18 45c30-5 62-5 92-2'],
+   ['M34 31c-8 1-14-5-12-12L20 7l9 6c4-2 10-2 14 0l9-6-2 12c2 7-4 13-12 12','M50 28c12 12 30 14 46 5 10-6 18-14 28-11','M29 20l.1 0M41 20l.1 0','M35 24v2m-3 1c2 1 4 1 6 0','M15 22l-9-2m9 5l-9 2M55 22l9-2m-9 5l9 2'],
+   ['M5 30l8-21 6 25 8-23 6 21 6-14 5 12c5-9 11-10 15-2 8 13 30 9 61-5','M100 10l7-5'],
+   ['M9 21C20 3 37 2 35 14c-2 14-24 22-22 12 2-12 28-14 31-2 2 8-4 14 2 12 6-2 8-14 14-12 4 2 0 10 6 9 8-1 12-13 20-11 6 2 2 12 10 10 8-2 14-8 28-6','M30 44c26-6 56-6 88-4'],
+   ['M10 39C6 20 14 6 20 12c6 6-12 22-4 24 10 2 14-26 20-24 4 2-4 22 2 22s10-14 16-12c4 2 0 10 6 9 4-1 6-5 10-4','M40 45c30-8 60-4 84-15','M118 22l.1 0'],
+   ['M13 10C5 18 6 34 16 34c12 0 14-22 4-26-6-2-8 8 2 12 12 4 22-8 24-12-2 12-4 22-2 28','M44 22c8-4 14-10 16-14M46 22c8 6 12 12 20 14 14 2 34-6 58-4','M72 44c14-3 30-3 44-1']];
+  STEPS.forEach(function(s,k){var r=h('<div class="row"><span class="chip g">'+s.w+'</span><b>'+s.t+'</b><p>'+s.d+'</p><svg class="sg" viewBox="0 0 130 48" aria-hidden="true">'+sig[k].map(function(d){return '<path pathLength="1" d="'+d+'"/>'}).join('')+'</svg></div>');q('.rows').appendChild(r);seen(r,'in',.7)});
+  seen(q('.app'),'go');
+})();
+// стоимость
+PRICES.forEach(function(p){q('.ers').appendChild(h('<div class="er"><h3>'+p.n+'</h3><p>'+p.d+'</p><div class="sum">'+p.p.replace(/ /g,NB)+'</div><a class="btn" href="#pj-form">заказать</a></div>'))});
+q('.note').textContent=PNOTE;seen(q('.est'),'go');
+// пример: плеер грузится, только когда блок подходит к экрану
+(function(){
+  var vid=q('.vid'),vl=q('.vl'),cur=0,near=false,
+      pl='<span class="pl"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M2 1.2v11.6c0 .5.6.8 1 .5l9-5.8c.4-.3.4-.8 0-1L3 .7c-.4-.3-1 0-1 .5z"/></svg></span>';
+  function play(k,auto){cur=k;qa('button',vl).forEach(function(b,n){b.classList.toggle('on',n===k)});
+    if(near)vid.innerHTML='<iframe src="https://kinescope.io/embed/'+VIDEOS[k].id+(auto?'?autoplay=1':'')+'" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="'+VIDEOS[k].t+'"></iframe>'}
+  VIDEOS.forEach(function(v,k){var b=h('<button>'+pl+'<span>'+v.t+'</span></button>');b.onclick=function(){near=true;play(k,true)};vl.appendChild(b)});
+  play(0);
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){near=true;play(cur);o.disconnect()}},{rootMargin:'600px'}).observe(vid);
+  var ph=q('.ph');PHOTOS.forEach(function(p){ph.appendChild(h('<img loading="lazy" alt="Дизайн-стендап, фото с мероприятия" src="'+p+'">'))});
+  var down=false,sx,sl;ph.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'){down=true;sx=e.clientX;sl=ph.scrollLeft}});
+  addEventListener('pointermove',function(e){if(down)ph.scrollLeft=sl-(e.clientX-sx)});addEventListener('pointerup',function(){down=false});
+})();
+// вопросы: открыт один
+(function(){var qs=q('.qs'),pl='<span class="pl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>';
+  FAQ.forEach(function(f){var it=h('<div class="qa"><button aria-expanded="false"><span>'+f.q+'</span>'+pl+'</button><div class="an"><p>'+f.a+'</p></div></div>');
+    it.firstChild.onclick=function(){var on=!it.classList.contains('on');qa('.qa',qs).forEach(function(x){x.classList.remove('on');x.firstChild.setAttribute('aria-expanded','false')});if(on){it.classList.add('on');it.firstChild.setAttribute('aria-expanded','true')}};qs.appendChild(it)})})();
+// заявка: родная форма Тильды (блок под нашим) переезжает на лист; заявки принимает сама Тильда
+(function(){
+  var doc=q('.doc.f'),slot=q('.slot'),tries=0;
+  function wire(f){
+    var c=f.querySelector('input[type=checkbox]');
+    if(c){var sync=function(){doc.classList.toggle('wait',!c.checked)};c.addEventListener('change',sync);sync()}
+    var lb=f.querySelector('.t-checkbox__control');if(lb){var tw=document.createTreeWalker(lb,NodeFilter.SHOW_TEXT),tn;while(tn=tw.nextNode()){if(tn.nodeValue.trim()){tn.nodeValue=tn.nodeValue.replace(/^(\s*)(\S)/,function(m,a,b){return a+b.toLowerCase()});break}}}
+    typoAll(doc)}
+  function take(){
+    var own=slot.querySelector('form');if(own){wire(own);return}
+    var rec=root.closest('.t-rec'),f=null;
+    qa('form.t-form',document).forEach(function(x){if(!f&&!root.contains(x)&&(!rec||!rec.contains(x)))f=x});
+    var ph=f&&f.querySelector('.js-phonemask-input'),ready=!ph||ph.getAttribute('data-phonemask-init')!=='no';
+    if(f&&(ready||tries>20)){var r=f.closest('.t-rec');slot.appendChild(f);if(r)r.style.display='none';wire(f);return}
+    if(++tries<60){setTimeout(take,250);return}
+    slot.innerHTML='<p class="alt">Форма не загрузилась. Напишите нам в телеграм: <a href="https://t.me/kupdasha" target="_blank" rel="noopener">@kupdasha</a></p>'}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',take);else take();
+})();
+typoAll(root);
+})();
+</script>
