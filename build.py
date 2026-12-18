@@ -15,3 +15,14 @@ blk=blk.replace('<script>\n(function(){','<script>\nwindow.PJ_BUILD="'+time.strf
 assert 'PJ_BUILD' in blk
 open(os.path.join(ROOT,'block.html'),'w',encoding='utf-8').write(blk+'\n')
 print('block.html:',len(blk.encode('utf-8')),'байт')
+
+# текст для поисковиков и нейросетей (seo.html) — в загрузчик, между метками
+import re
+ld=open(os.path.join(ROOT,'tilda-loader.txt'),encoding='utf-8').read()
+seo=open(os.path.join(ROOT,'seo.html'),encoding='utf-8').read().strip()
+assert '<script' not in seo
+ld2=re.sub(r'<!-- seo -->[\s\S]*?<!-- /seo -->',lambda m:'<!-- seo -->\n'+seo+'\n<!-- /seo -->',ld)
+assert ld2.count('<!-- seo -->')==1
+if ld2!=ld:
+    open(os.path.join(ROOT,'tilda-loader.txt'),'w',encoding='utf-8').write(ld2)
+    print('tilda-loader.txt обновлен: его нужно заново вставить в блок на Тильде')
