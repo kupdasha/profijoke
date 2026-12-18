@@ -32,6 +32,8 @@ html,body{margin:0;background:#f4f4f4}
 #pj .btn:hover{transform:scale(1.04)}
 #pj .pan{background:#fff;border-radius:var(--r)}
 #pj p{text-wrap:pretty}
+/* короткие тексты в две строки — строки примерно равной длины, одно слово не остается */
+#pj h1,#pj h2,#pj h3,#pj small,#pj .sub p,#pj .row b,#pj .vl button span,#pj .qa>button>span,#pj .t-checkbox__control,#pj .t-checkbox__control span,#pj label.agree,#pj .note{text-wrap:balance}
 #pj .x{background:var(--ink);color:var(--ink);border-radius:2px;padding:0 .2em;transition:background .3s,color .3s;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #pj .x.open,#pj .x:hover{background:var(--lime)}
 #pj .hl{background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 96%/0 .42em;transition:background-size .8s cubic-bezier(.3,.8,.2,1);-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -119,7 +121,7 @@ html,body{margin:0;background:#f4f4f4}
 #pj .ex .sub{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:clamp(22px,2.8vw,40px)}
 #pj .ex .sub p{max-width:26em;font-size:20px;margin-right:auto}
 #pj .ex .sub p a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-#pj .vg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,1.6vw,24px);align-items:stretch}
+#pj .vg{display:grid;grid-template-columns:auto minmax(0,380px) minmax(0,1fr);gap:clamp(14px,1.6vw,24px);align-items:stretch}
 #pj .vid{position:relative;height:min(84vh,800px);aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--ink)}
 #pj .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #pj .vl{display:flex;flex-direction:column;padding:clamp(6px,.8vw,12px) clamp(16px,2vw,32px)}
@@ -130,9 +132,11 @@ html,body{margin:0;background:#f4f4f4}
 #pj .vl .pl{flex:none;width:40px;height:40px;border-radius:50%;background:#f0f0f0;display:grid;place-items:center;transition:background .2s,color .2s}
 #pj .vl .pl svg{width:14px;height:14px;margin-left:2px}
 #pj .vl button.on .pl{background:var(--ink);color:#fff}
-#pj .ph{display:flex;gap:clamp(10px,1.2vw,18px);margin:clamp(14px,1.6vw,24px) calc(-1*var(--gut)) 0;padding:0 var(--gut);overflow-x:auto;scrollbar-width:none;cursor:grab}
+#pj .ph{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,18px);height:min(84vh,800px);min-width:0;overflow:hidden}
+#pj .ph .pc{display:flex;flex-direction:column;gap:clamp(10px,1.2vw,18px);min-width:0;min-height:0}
 #pj .ph::-webkit-scrollbar{display:none}
-#pj .ph img{flex:none;width:auto;height:clamp(200px,24vw,340px);border-radius:20px;background:#e2e2e2;user-select:none;-webkit-user-drag:none}
+#pj .ph img{flex:none;width:100%;height:auto;min-height:0;aspect-ratio:var(--a);object-fit:cover;object-position:var(--p,50%) 50%;border-radius:20px;background:#e2e2e2;user-select:none;-webkit-user-drag:none}
+#pj .ph img.fx{flex:1 1 0;height:0;aspect-ratio:auto}
 
 /* заявка: слева слова, справа лист с родной формой Тильды */
 /* блок формы Тильды под нашим не показывается: форму из него переносит скрипт */
@@ -203,6 +207,9 @@ html,body{margin:0;background:#f4f4f4}
   #pj .er h3{grid-area:n}#pj .er p{grid-area:d;max-width:36em}#pj .er .sum{justify-self:end;grid-area:s}#pj .er .btn{grid-area:b}
   #pj .vg{grid-template-columns:minmax(0,1fr)}
   #pj .vid{height:auto;width:min(100%,47.25vh,450px);margin:0 auto}
+  #pj .ph{display:flex;height:auto;margin:0 calc(-1*var(--gut));padding:0 var(--gut);overflow-x:auto;scrollbar-width:none;cursor:grab}
+  #pj .ph .pc{display:contents}
+  #pj .ph img,#pj .ph img.fx{flex:none;width:auto;height:clamp(200px,30vw,340px);aspect-ratio:var(--a)}
   #pj .vl{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
   #pj .vl button+button{border-top:0}
   #pj .vl button:nth-child(n+3){border-top:1px solid var(--line)}
@@ -293,8 +300,7 @@ html,body{margin:0;background:#f4f4f4}
 <section class="ex" id="pj-ex">
   <h2>как прошел дизайн-стендап</h2>
   <div class="sub"><p>фото и рилсы с прошлых мероприятий — в <a href="https://vk.ru/clips/dsgnstandup" target="_blank" rel="noopener">группе ВКонтакте</a></p><a class="btn" href="https://t.me/dsnstandup/45" target="_blank" rel="noopener">тг-канал</a><a class="btn" href="https://kupdasha.ru/dsnstand" target="_blank" rel="noopener">сайт</a></div>
-  <div class="vg"><div class="vid"></div><div class="pan vl"></div></div>
-  <div class="ph"></div>
+  <div class="vg"><div class="vid"></div><div class="pan vl"></div><div class="ph"><div class="pc"></div><div class="pc"></div></div></div>
 </section>
 
 <section class="rq" id="pj-form">
@@ -383,7 +389,13 @@ var VIDEOS=[
 {id:'iEYs97wX9qGBdKEZAaSjVh',t:'архитектор против дизайнеров'},
 {id:'a5Gw86dih7zePbQaY1JaEd',t:'семейный дизайн'},
 {id:'mzG9EAAidvdJLTU67tqtmb',t:'арт-директор Додо пиццы'}];
-var PHOTOS=['tild3434-3931-4732-b964-613734613364/ergeg.jpg','tild6632-3833-4436-b164-326330323862/Slide_16_9_-_4.jpg','tild3663-6535-4433-b034-316136343831/tbE9yAcxobDstTIk8gIW.jpg','tild3965-3133-4563-b437-316361366132/KXKsBhuHLvn40RWkDDEO.jpg','tild6435-3461-4465-b762-363036646365/photo.jpg'].map(function(p){return 'https://static.tildacdn.com/'+p});
+// фото: a — пропорции видимой части (у первого по бокам черные поля, они срезаются), c — колонка, fx — подстраивается по высоте, p — что оставить при обрезке
+var PHOTOS=[
+{u:'tild3434-3931-4732-b964-613734613364/ergeg.jpg',a:.799,c:0},
+{u:'tild6435-3461-4465-b762-363036646365/photo.jpg',a:1.778,c:0,fx:1,p:'58%'},
+{u:'tild6632-3833-4436-b164-326330323862/Slide_16_9_-_4.jpg',a:1.086,c:1},
+{u:'tild3663-6535-4433-b034-316136343831/tbE9yAcxobDstTIk8gIW.jpg',a:1.501,c:1,fx:1},
+{u:'tild3965-3133-4563-b437-316361366132/KXKsBhuHLvn40RWkDDEO.jpg',a:1.501,c:1,fx:1}];
 var FAQ=[
 {q:'можно взять только сценарий, а выступать будут наши сотрудники?',a:'Можно, и это дешевле. Но предупреждаем сразу: текст на бумаге и текст со сцены — разные вещи. Если решитесь, добавляем два прогона с редактором, иначе получится читка.'},
 {q:'насколько заранее нужно бронировать?',a:'Минимум четыре недели, иначе не успеваем интервью. На декабрь ставьте в графике место в сентябре — в декабре свободных комиков в Москве не существует.'},
@@ -442,7 +454,7 @@ q('.note').textContent=PNOTE;seen(q('.est'),'go',.05);
   VIDEOS.forEach(function(v,k){var b=h('<button>'+pl+'<span>'+v.t+'</span></button>');b.onclick=function(){near=true;play(k,true)};vl.appendChild(b)});
   play(0);
   new IntersectionObserver(function(e,o){if(e[0].isIntersecting){near=true;play(cur);o.disconnect()}},{rootMargin:'600px'}).observe(vid);
-  var ph=q('.ph');PHOTOS.forEach(function(p){ph.appendChild(h('<img loading="lazy" alt="Дизайн-стендап, фото с мероприятия" src="'+p+'">'))});
+  var ph=q('.ph'),pc=qa('.pc',ph);PHOTOS.forEach(function(p){pc[p.c].appendChild(h('<img loading="lazy" alt="Дизайн-стендап, фото с мероприятия"'+(p.fx?' class="fx"':'')+' style="--a:'+p.a+(p.p?';--p:'+p.p:'')+'" src="https://static.tildacdn.com/'+p.u+'">'))});
   var down=false,sx,sl;ph.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'){down=true;sx=e.clientX;sl=ph.scrollLeft}});
   addEventListener('pointermove',function(e){if(down)ph.scrollLeft=sl-(e.clientX-sx)});addEventListener('pointerup',function(){down=false});
 })();
