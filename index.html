@@ -427,11 +427,11 @@ addEventListener('pointermove',function(e){qa('.fg .eye,.ft .eye').forEach(funct
    ['M10 39C6 20 14 6 20 12c6 6-12 22-4 24 10 2 14-26 20-24 4 2-4 22 2 22s10-14 16-12c4 2 0 10 6 9 4-1 6-5 10-4','M40 45c30-8 60-4 84-15','M118 22l.1 0'],
    ['M13 10C5 18 6 34 16 34c12 0 14-22 4-26-6-2-8 8 2 12 12 4 22-8 24-12-2 12-4 22-2 28','M44 22c8-4 14-10 16-14M46 22c8 6 12 12 20 14 14 2 34-6 58-4','M72 44c14-3 30-3 44-1']];
   STEPS.forEach(function(s,k){var r=h('<div class="row"><span class="chip g">'+s.w+'</span><b>'+s.t+'</b><p>'+s.d+'</p><svg class="sg" viewBox="0 0 130 48" aria-hidden="true">'+sig[k].map(function(d){return '<path pathLength="1" d="'+d+'"/>'}).join('')+'</svg></div>');q('.rows').appendChild(r);seen(r,'in',.7)});
-  seen(q('.app'),'go');
+  seen(q('.app'),'go',.05);
 })();
 // стоимость
 PRICES.forEach(function(p){q('.ers').appendChild(h('<div class="er"><h3>'+p.n+'</h3><p>'+p.d+'</p><div class="sum">'+p.p.replace(/ /g,NB)+'</div><a class="btn" href="#pj-form">заказать</a></div>'))});
-q('.note').textContent=PNOTE;seen(q('.est'),'go');
+q('.note').textContent=PNOTE;seen(q('.est'),'go',.05);
 // пример: плеер грузится, только когда блок подходит к экрану
 (function(){
   var vid=q('.vid'),vl=q('.vl'),cur=0,near=false,
