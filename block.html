@@ -54,7 +54,7 @@
 #pj .doc h1{font-size:clamp(28px,8.3cqw,64px);margin-bottom:22px}
 #pj .doc h1 i{font-style:normal;background:linear-gradient(transparent 18%,var(--lime) 18%,var(--lime) 92%,transparent 92%);padding:0 .12em;margin:0 -.12em}
 #pj .doc>p{font-size:clamp(18px,2.85cqw,22px)}
-#pj .clip{position:absolute;left:calc(var(--cw)*1.15);top:calc(var(--cw)*-.87);width:var(--cw);height:calc(var(--cw)*2.58);fill:none;stroke:#9c9c9c;stroke-width:2.7;stroke-linecap:round;transform:rotate(-5deg);filter:drop-shadow(1px 2px 1px rgba(0,0,0,.22))}
+#pj .clip{position:absolute;left:calc(var(--cw)*1.15);top:calc(var(--cw)*-.87);width:var(--cw);height:calc(var(--cw)*2.58);fill:none;stroke:#9c9c9c;stroke-width:2.7;stroke-linecap:round;transform:rotate(-5deg)}
 
 /* заходы: вкладки, слитые с панелью */
 #pj .tabs{position:relative;display:flex;background:#e7e7e7;border-radius:22px 22px 0 0;scrollbar-width:none}
@@ -100,11 +100,11 @@
 #pj .ex .sub{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:clamp(22px,2.8vw,40px)}
 #pj .ex .sub p{max-width:26em;font-size:20px;margin-right:auto}
 #pj .ex .sub p a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-#pj .vg{display:grid;grid-template-columns:7fr 4fr;gap:clamp(14px,1.6vw,24px);align-items:start}
-#pj .vid{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--ink)}
+#pj .vg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,1.6vw,24px);align-items:stretch}
+#pj .vid{position:relative;height:min(84vh,800px);aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--ink)}
 #pj .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#pj .vl{padding:clamp(6px,.8vw,12px) clamp(16px,1.6vw,24px)}
-#pj .vl button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 0;font-size:18px;font-weight:500;line-height:1.25;color:#555;transition:color .2s}
+#pj .vl{display:flex;flex-direction:column;padding:clamp(6px,.8vw,12px) clamp(16px,2vw,32px)}
+#pj .vl button{flex:1;display:flex;align-items:center;gap:16px;width:100%;padding:13px 0;font-size:clamp(18px,1.5vw,22px);font-weight:500;line-height:1.25;color:#555;transition:color .2s}
 #pj .vl button+button{border-top:1px solid var(--line)}
 #pj .vl button:hover,#pj .vl button.on{color:var(--ink)}
 #pj .vl button.on{font-weight:700}
@@ -182,7 +182,8 @@
   #pj .row .chip{grid-area:w}#pj .row b{grid-area:t;align-self:center}#pj .row p{grid-area:d}#pj .row svg.sg{grid-area:s}
   #pj .er{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n s b" "d d d";gap:10px 22px}
   #pj .er h3{grid-area:n}#pj .er p{grid-area:d;max-width:36em}#pj .er .sum{justify-self:end;grid-area:s}#pj .er .btn{grid-area:b}
-  #pj .vg{grid-template-columns:1fr}
+  #pj .vg{grid-template-columns:minmax(0,1fr)}
+  #pj .vid{height:auto;width:min(100%,47.25vh,450px);margin:0 auto}
   #pj .vl{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
   #pj .vl button+button{border-top:0}
   #pj .vl button:nth-child(n+3){border-top:1px solid var(--line)}
@@ -301,7 +302,7 @@
 </footer>
 </div>
 <script>
-window.PJ_BUILD="18.12.2026 15:29";
+window.PJ_BUILD="18.12.2026 15:34";
 (function(){
 var root=document.getElementById('pj');if(!root)return;
 function q(s,r){return (r||root).querySelector(s)}
