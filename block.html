@@ -35,15 +35,16 @@
 #pj .nav .goo>* *{visibility:hidden}
 #pj .nav .fg{position:relative}
 #pj .nav .goo>*,#pj .nav .fg>*{color:#fff;height:60px;border-radius:30px;display:flex;align-items:center;padding:7px}
-#pj .nav .me{gap:10px;padding:0 20px 0 12px;font-family:var(--fd);font-weight:800;font-size:16px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+#pj .nav .me{gap:12px;padding:0 30px 3px 22px;line-height:1;font-family:var(--fd);font-weight:800;font-size:16px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 #pj .nav .in{display:flex;align-items:center;height:100%;border:1px solid rgba(255,255,255,.2);border-radius:23px;padding:0 6px}
 #pj .nav .in a{color:#d9d9d9;text-decoration:none;font-size:16px;line-height:1;padding:6px 16px;transition:color .2s}
 #pj .nav .in a+a{border-left:1px solid rgba(255,255,255,.2)}
 #pj .nav .in a:hover{color:#fff}
 #pj .nav .cta{text-decoration:none}
 #pj .nav .cta span{display:flex;align-items:center;height:100%;padding:0 24px;border-radius:23px;background:var(--hi);color:#fff;font-weight:600;font-size:16px;white-space:nowrap;transition:background .2s}
-#pj .nav .cta:hover span{background:#fff}
+#pj .nav .cta:hover span{background:#fff;color:var(--hi)}
 #pj .eyes{display:flex;gap:2px}
+#pj .nav .me .eyes{position:relative;top:1px}
 #pj .eye{display:block;width:20px;height:20px;border-radius:50%;background:#fff;position:relative}
 #pj .eye b{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ink);transform:translate(var(--px,0),var(--py,0))}
 
@@ -207,7 +208,7 @@
   #pj .nav{top:10px}
   #pj .nav .mid{display:none}
   #pj .nav .goo>*,#pj .nav .fg>*{height:54px;border-radius:27px;padding:6px}
-  #pj .nav .me{padding:0 16px 0 12px}
+  #pj .nav .me{padding:0 22px 3px 18px}
   #pj .nav .cta span{padding:0 18px;border-radius:21px}
   #pj .hero{padding:96px var(--gut) 36px;min-height:0}
   #pj .doc{width:100%;transform:rotate(-.8deg)}
@@ -308,7 +309,7 @@
 </footer>
 </div>
 <script>
-window.PJ_BUILD="18.12.2026 16:37";
+window.PJ_BUILD="18.12.2026 16:41";
 (function(){
 var root=document.getElementById('pj');if(!root)return;
 function q(s,r){return (r||root).querySelector(s)}
