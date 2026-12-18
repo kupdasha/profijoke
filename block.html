@@ -47,14 +47,14 @@
 
 /* первый экран: записка на листе */
 #pj .hero{display:grid;place-items:center;min-height:min(100vh,900px);padding:110px var(--gut) 50px}
-#pj .doc{position:relative;width:min(880px,88%);background:#fff;padding:clamp(24px,4vw,56px);--cw:clamp(31px,2.7vw,40px);padding-top:calc(var(--cw)*1.75 + 14px);transform:rotate(-1.2deg);box-shadow:0 1px 0 #d2d2d2,0 22px 44px -26px rgba(0,0,0,.35)}
-#pj .doc .meta{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:10px 16px;max-width:500px;font-size:16px;line-height:1.3;color:#777;margin-bottom:30px}
+#pj .doc{position:relative;container-type:inline-size;width:min(880px,88%);background:#fff;padding:clamp(24px,4vw,56px);--cw:clamp(31px,2.7vw,40px);padding-top:calc(var(--cw)*1.75 + 14px);transform:rotate(-1.2deg);box-shadow:0 1px 0 #d2d2d2,0 22px 44px -26px rgba(0,0,0,.35)}
+#pj .doc .meta{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:10px 16px;font-size:16px;line-height:1.3;color:#777;margin-bottom:30px}
 #pj .doc .meta b{grid-column:1/-1;font-family:var(--fd);font-weight:500;letter-spacing:-.01em;color:var(--ink);margin-bottom:4px}
 #pj .doc .meta i{font-style:normal;font-weight:500;color:#1b2fd0;border-bottom:1px solid #bdbdbd;padding:0 4px 4px}
-#pj .doc h1{font-size:clamp(28px,4.6vw,64px);margin-bottom:22px}
+#pj .doc h1{font-size:clamp(28px,8.3cqw,64px);margin-bottom:22px}
 #pj .doc h1 i{font-style:normal;background:linear-gradient(transparent 18%,var(--lime) 18%,var(--lime) 92%,transparent 92%);padding:0 .12em;margin:0 -.12em}
-#pj .doc>p{font-size:clamp(18px,1.6vw,22px);max-width:34em}
-#pj .clip{position:absolute;left:calc(var(--cw)*1.15);top:calc(var(--cw)*-.87);width:var(--cw);height:calc(var(--cw)*2.58);fill:none;stroke:url(#pj-met);stroke-width:2.7;stroke-linecap:round;transform:rotate(-5deg);filter:drop-shadow(1px 2px 1px rgba(0,0,0,.22))}
+#pj .doc>p{font-size:clamp(18px,2.85cqw,22px)}
+#pj .clip{position:absolute;left:calc(var(--cw)*1.15);top:calc(var(--cw)*-.87);width:var(--cw);height:calc(var(--cw)*2.58);fill:none;stroke:#9c9c9c;stroke-width:2.7;stroke-linecap:round;transform:rotate(-5deg);filter:drop-shadow(1px 2px 1px rgba(0,0,0,.22))}
 
 /* заходы: вкладки, слитые с панелью */
 #pj .tabs{position:relative;display:flex;background:#e7e7e7;border-radius:22px 22px 0 0;scrollbar-width:none}
@@ -234,7 +234,7 @@
 }
 </style>
 <div id="pj">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pj-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter><linearGradient id="pj-met" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#777"/><stop offset=".5" stop-color="#cfcfcf"/><stop offset="1" stop-color="#808080"/></linearGradient></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pj-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter></svg>
 <nav class="nav">
   <div class="goo" aria-hidden="true"></div>
   <div class="fg">
@@ -301,7 +301,7 @@
 </footer>
 </div>
 <script>
-window.PJ_BUILD="18.12.2026 15:25";
+window.PJ_BUILD="18.12.2026 15:29";
 (function(){
 var root=document.getElementById('pj');if(!root)return;
 function q(s,r){return (r||root).querySelector(s)}
